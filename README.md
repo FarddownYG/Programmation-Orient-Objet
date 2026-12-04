@@ -1,4 +1,4 @@
-# Programmation Orientée Objet — Blog (Java)
+# Programmation Orientée Objet — Blog (Java) Yanis Gely - Ruben Cohen
 
 Modélisation orientée objet d'un blog en Java : articles, commentaires, notes et visiteurs.
 
