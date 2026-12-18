@@ -1,0 +1,49 @@
+PROJET BLOG JAVA + MYSQL - Yanis et Ruben
+==========================================
+
+Contenu du dossier
+------------------
+- Presentation_Blog.pptx : le PowerPoint de l'oral (les explications "pour nous" sont dans les notes de chaque diapo).
+- Projet_Blog : le projet Eclipse complet.
+    src/Blog :
+        Article, Commentaire, Note, Visiteur : nos classes du blog
+        Administrateur : HÉRITAGE (Administrateur extends Visiteur, avec en plus publier())
+        BaseDeDonnees  : la connexion à MySQL (lire les articles, enregistrer commentaires et notes)
+        Main           : le programme principal
+        BlogTest       : les TESTS UNITAIRES (JUnit)
+    sql/blog.sql   : crée la base "blog" avec les 3 tables et des données de test
+    sql/compte.sql : crée le compte MySQL utilisé par le programme
+    lib            : le pilote MySQL pour Java (mysql-connector-j)
+
+
+Pour faire marcher le projet sur ton PC
+---------------------------------------
+Il faut MySQL Server 8 et Eclipse.
+
+1) Créer la base (une seule fois)
+   Ouvre "MySQL 8.0 Command Line Client", tape ton mot de passe root, puis tape
+   ces 2 lignes (adapte le chemin à l'endroit où tu as mis le dossier) :
+
+     source C:/chemin/vers/Projet_Blog/sql/blog.sql
+     source C:/chemin/vers/Projet_Blog/sql/compte.sql
+
+2) Ouvrir le projet dans Eclipse
+   File > Import... > General > Existing Projects into Workspace
+   > Select root directory : choisis le dossier Projet_Blog > Finish.
+
+3) Lancer le programme
+   Clic droit sur src/Blog/Main.java > Run As > Java Application.
+   La console affiche les articles, leurs commentaires et leurs notes,
+   lus dans la base MySQL.
+
+4) Lancer les tests
+   Clic droit sur src/Blog/BlogTest.java > Run As > JUnit Test.
+   Résultat attendu : 4 tests réussis, barre verte.
+   (Les tests n'ont pas besoin de la base de données.)
+
+Remarques
+---------
+- Chaque lancement de Main ajoute un commentaire "Ines" et une note 5 dans la base.
+  Pour remettre la base comme au départ, relance juste blog.sql (étape 1, première ligne).
+- Si Eclipse dit que Java 25 n'est pas trouvé : clic droit sur le projet >
+  Properties > Java Build Path > Libraries, et choisis ta version de Java.
